@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#171717",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -120,7 +120,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body className={`${inter.variable} font-sans antialiased bg-gray-50 text-gray-900`}>
+      <body className={`${inter.variable} font-sans antialiased bg-[#F7F7F5] text-[#171717]`}>
         <Navbar />
         <div className="min-h-screen pb-20 lg:pb-0">
           <GoogleOAuthProvider

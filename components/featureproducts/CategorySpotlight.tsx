@@ -140,18 +140,18 @@ export default function CategorySpotlight() {
           <section key={shelf.title}>
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-orange-700">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#a87331]">
                   {index === 0 ? "Make time for you" : "Listen your way"}
                 </p>
-                <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+                <h2 className="text-2xl font-semibold tracking-tight text-[#171717] sm:text-3xl">
                   {shelf.title}
                 </h2>
-                <p className="mt-2 text-sm text-slate-600">{definition.description}</p>
+                <p                 className="mt-2 text-sm text-[#716f6b]">{definition.description}</p>
               </div>
               {shelf.category && (
                 <Link
                   href={`/categories/${shelf.category.slug}`}
-                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-slate-700 transition hover:text-orange-700"
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#34312c] transition hover:text-[#a87331]"
                 >
                   View all <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -159,13 +159,13 @@ export default function CategorySpotlight() {
             </div>
 
             {error ? (
-              <p role="status" className="rounded-2xl bg-white px-5 py-8 text-sm text-slate-600">
+              <p role="status" className="rounded-2xl bg-white px-5 py-8 text-sm text-[#716f6b]">
                 Products are temporarily unavailable. Please try again later.
               </p>
             ) : loading ? (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
                 {Array.from({ length: 4 }, (_, item) => (
-                  <div key={item} className="aspect-[3/4] animate-pulse rounded-2xl bg-slate-200" />
+                  <div key={item} className="aspect-[3/4] animate-pulse rounded-2xl bg-[#e8e5df]" />
                 ))}
               </div>
             ) : shelf.products.length > 0 ? (
@@ -176,10 +176,10 @@ export default function CategorySpotlight() {
               </div>
             ) : (
               <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-700">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fbf6ed] text-[#a87331]">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-[#716f6b]">
                   {shelf.category
                     ? `There are no ${shelf.category.name.toLowerCase()} products available right now.`
                     : `The ${shelf.title.toLowerCase()} category is coming soon.`}

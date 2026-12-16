@@ -149,7 +149,7 @@ const NavSearch: React.FC = () => {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={handleInputFocus}
           onKeyDown={handleKeyDown}
-          className="w-full px-5 py-3.5 pr-12 bg-white/90 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg focus:shadow-xl focus:outline-none focus:border-blue-500 transition-all duration-300 text-gray-800 placeholder-gray-500 text-base"
+          className="w-full rounded-2xl border border-[#e8e5df] bg-[#F7F7F5] px-5 py-3.5 pr-12 text-base text-[#171717] placeholder-[#89857e] transition focus:border-[#D5A35B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D5A35B]/20"
           autoComplete="off"
           aria-label="Search products"
         />
@@ -159,7 +159,7 @@ const NavSearch: React.FC = () => {
           type="button"
           onClick={handleSearch}
           disabled={loading || !query.trim()}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 hover:text-blue-600 disabled:opacity-50 transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#716f6b] transition-colors hover:text-[#a87331] disabled:opacity-50"
           aria-label="Search"
         >
           {loading ? (
@@ -174,7 +174,7 @@ const NavSearch: React.FC = () => {
       {showSuggestions && query.trim().length >= 2 && (
         <div
           ref={dropdownRef}
-          className="absolute top-full mt-3 w-full bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50"
+          className="absolute top-full z-50 mt-3 w-full overflow-hidden rounded-2xl border border-[#e8e5df] bg-white/95 shadow-2xl backdrop-blur-lg"
         >
           <ul className="max-h-96 overflow-y-auto py-2">
             {suggestions.length > 0 ? (
@@ -186,11 +186,11 @@ const NavSearch: React.FC = () => {
                     onMouseEnter={() => setHighlightedIndex(index)}
                     className={`w-full px-5 py-4 flex items-center gap-4 transition-all duration-200 text-left ${
                       highlightedIndex === index
-                        ? "bg-blue-50 text-blue-700"
-                        : "hover:bg-gray-50"
+                        ? "bg-[#fbf6ed] text-[#815b2d]"
+                        : "hover:bg-[#F7F7F5]"
                     }`}
                   >
-                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 shadow-sm flex-shrink-0">
+                    <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl bg-[#F7F7F5] shadow-sm">
                       <Image
                         src={suggestion.thumbnail || "/placeholder.jpg"}
                         alt={suggestion.name}
@@ -200,25 +200,25 @@ const NavSearch: React.FC = () => {
                         unoptimized
                       />
                     </div>
-                    <p className="font-medium text-gray-900 truncate flex-1">
+                    <p className="flex-1 truncate font-medium text-[#171717]">
                       {suggestion.name}
                     </p>
                   </button>
                 </li>
               ))
             ) : (
-              <li className="px-5 py-8 text-center text-gray-500">
+              <li className="px-5 py-8 text-center text-[#716f6b]">
                 No products found
               </li>
             )}
           </ul>
 
           {/* View All Results */}
-          <div className="border-t border-gray-100 bg-gray-50/80 px-5 py-4">
+          <div className="border-t border-[#e8e5df] bg-[#F7F7F5] px-5 py-4">
             <button
               type="button"
               onClick={handleSearch}
-              className="w-full text-center text-blue-600 font-semibold hover:text-blue-700 transition-colors"
+              className="w-full text-center font-semibold text-[#815b2d] transition-colors hover:text-[#171717]"
             >
               View all results for "{query.trim()}"
             </button>

@@ -55,12 +55,12 @@ const Navbar = () => {
   return (
     <>
       {/* ==================== DESKTOP NAVBAR ==================== */}
-      <nav className="fixed left-0 right-0 top-0 z-50 hidden items-center justify-between border-b border-slate-200 bg-white px-5 py-3 md:flex">
-        <Link href="/" className="flex items-center gap-3 text-xl font-black tracking-tight text-slate-800 shrink-0">
-          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+      <nav className="fixed left-0 right-0 top-0 z-50 hidden items-center justify-between border-b border-[#e8e5df] bg-white/95 px-5 py-3 backdrop-blur-md md:flex">
+        <Link href="/" className="flex shrink-0 items-center gap-3 text-xl font-black tracking-tight text-[#171717]">
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-[#F7F7F5]">
             <Image src="/logo2.jpg" alt="logo" width={40} height={40} className="h-full w-full object-cover" />
           </div>
-          <span className="text-slate-950">
+          <span className="text-[#171717]">
             BabaGaniOnline
           </span>
         </Link>
@@ -68,16 +68,16 @@ const Navbar = () => {
           <NavSearch />
         </div>
         <div className="flex items-center gap-6">
-          <Link href="/" className="text-sm font-medium text-slate-600 hover:text-slate-950">Home</Link>
-          <Link href="/shop/orders" className="text-sm font-medium text-slate-600 hover:text-slate-950">Orders</Link>
-          <Link href="/categories" className="text-sm font-medium text-slate-600 hover:text-slate-950">Categories</Link>
-          <Link href="/about" className="text-sm font-medium text-slate-600 hover:text-slate-950">About</Link>
-          <Link href="/contact" className="text-sm font-medium text-slate-600 hover:text-slate-950">Contact</Link>
-          <Link href="/support" className="text-sm font-medium text-slate-600 hover:text-slate-950">Support</Link>
+          <Link href="/" className="text-sm font-medium text-[#716f6b] transition hover:text-[#a87331]">Home</Link>
+          <Link href="/shop/orders" className="text-sm font-medium text-[#716f6b] transition hover:text-[#a87331]">Orders</Link>
+          <Link href="/categories" className="text-sm font-medium text-[#716f6b] transition hover:text-[#a87331]">Categories</Link>
+          <Link href="/about" className="text-sm font-medium text-[#716f6b] transition hover:text-[#a87331]">About</Link>
+          <Link href="/contact" className="text-sm font-medium text-[#716f6b] transition hover:text-[#a87331]">Contact</Link>
+          <Link href="/support" className="text-sm font-medium text-[#716f6b] transition hover:text-[#a87331]">Support</Link>
         </div>
 
         <div className="flex items-center gap-5 pl-2">
-          <Link href="/shop/cart" className="relative rounded-full p-2.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950">
+          <Link href="/shop/cart" className="relative rounded-full p-2.5 text-[#716f6b] transition hover:bg-[#F7F7F5] hover:text-[#171717]">
             <FiShoppingCart size={22} />
             {cartItemCount > 0 && (
               <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-sm">
@@ -88,13 +88,13 @@ const Navbar = () => {
 
           {/* ── Conditional Auth Button ── */}
           {isLoggedIn ? (
-            <Link href="/profile" className="rounded-full p-2.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950">
+            <Link href="/profile" className="rounded-full p-2.5 text-[#716f6b] transition hover:bg-[#F7F7F5] hover:text-[#171717]">
               <FiUser size={22} />
             </Link>
           ) : (
             <Link
               href="/auth/login" // ← adjust route if your login page is /signin, /auth/login, etc.
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#171717] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#38342d]"
             >
               <FiLogIn size={18} />
               <span>Login</span>
@@ -104,34 +104,34 @@ const Navbar = () => {
       </nav>
 
       {/* ==================== MOBILE TOP HEADER ==================== */}
-      <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
+      <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between border-b border-[#e8e5df] bg-white px-4 py-3 md:hidden">
         <button
           onClick={() => setIsSidebarOpen(true)}
-          className="z-10 rounded-full p-2 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition"
+          className="z-10 rounded-full p-2 text-[#34312c] transition hover:bg-[#fbf6ed] hover:text-[#a87331]"
           aria-label="Open menu"
         >
           <FiMenu size={24} />
         </button>
 
         <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 shadow-sm">
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-[#F7F7F5]">
             <Image src="/logo2.jpg" alt="BabaGaniOnline" width={32} height={32} className="h-full w-full object-cover" />
           </div>
-          <span className="text-base font-bold text-slate-800">BabaGani</span>
+          <span className="text-base font-bold text-[#171717]">BabaGani</span>
         </Link>
 
         <div className="flex items-center gap-4">
           <button
             onClick={() => setIsSearchOpen(!isSearchOpen)}
             className={`rounded-full p-2 transition-all duration-200 ${
-              isSearchOpen ? "bg-indigo-50 text-indigo-600 scale-105" : "text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 hover:scale-105"
+              isSearchOpen ? "scale-105 bg-[#fbf6ed] text-[#a87331]" : "text-[#34312c] transition hover:scale-105 hover:bg-[#fbf6ed] hover:text-[#a87331]"
             }`}
             aria-label="Search"
           >
             <FiSearch size={22} />
           </button>
 
-          <Link href="/shop/cart" className="relative rounded-full p-2 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">
+          <Link href="/shop/cart" className="relative rounded-full p-2 text-[#34312c] transition hover:bg-[#fbf6ed] hover:text-[#a87331]">
             <FiShoppingCart size={22} />
             {cartItemCount > 0 && (
               <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-sm">
@@ -144,7 +144,7 @@ const Navbar = () => {
 
       {/* Mobile search dropdown – unchanged */}
       {isSearchOpen && (
-        <div className="fixed top-[60px] left-0 right-0 z-40 md:hidden bg-white shadow-lg border-b">
+        <div className="fixed left-0 right-0 top-[60px] z-40 border-b border-[#e8e5df] bg-white shadow-lg md:hidden">
           <div className="px-4 py-3">
             <div className="flex items-center gap-3">
               <button
@@ -165,12 +165,12 @@ const Navbar = () => {
       {isSidebarOpen && (
         <>
           <div
-            className="fixed inset-0 bg-black/50 z-40"
+            className="fixed inset-0 z-40 bg-[#171717]/45"
             onClick={() => setIsSidebarOpen(false)}
           />
-          <div className="fixed left-0 top-0 h-full w-80 bg-white shadow-2xl z-50 overflow-y-auto">
-            <div className="flex items-center justify-between p-5 border-b">
-              <h2 className="text-xl font-bold text-gray-800">Menu</h2>
+          <div className="fixed left-0 top-0 z-50 h-full w-80 overflow-y-auto bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#e8e5df] p-5">
+              <h2 className="text-xl font-bold text-[#171717]">Menu</h2>
               <button onClick={() => setIsSidebarOpen(false)}>
                 <FiX size={26} className="text-gray-600" />
               </button>
@@ -184,24 +184,24 @@ const Navbar = () => {
                     key={link.href}
                     href={link.href}
                     onClick={() => setIsSidebarOpen(false)}
-                    className="flex items-center justify-between p-4 rounded-xl hover:bg-indigo-50 text-gray-700 hover:text-indigo-600 transition group"
+                    className="group flex items-center justify-between rounded-xl p-4 text-[#34312c] transition hover:bg-[#fbf6ed] hover:text-[#815b2d]"
                   >
                     <div className="flex items-center gap-4">
-                      <Icon size={22} className="text-gray-600 group-hover:text-indigo-600" />
+                      <Icon size={22} className="text-[#716f6b] group-hover:text-[#a87331]" />
                       <span className="font-medium">{link.label}</span>
                     </div>
-                    <FiChevronRight className="text-gray-400 group-hover:text-indigo-600" />
+                    <FiChevronRight className="text-[#b8b2a8] group-hover:text-[#a87331]" />
                   </Link>
                 );
               })}
 
               {/* Optional: add Login / Profile in sidebar too */}
-              <div className="pt-4 mt-4 border-t">
+              <div className="mt-4 border-t border-[#e8e5df] pt-4">
                 {isLoggedIn ? (
                   <Link
                     href="/profile"
                     onClick={() => setIsSidebarOpen(false)}
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-indigo-50 text-gray-700 hover:text-indigo-600 transition"
+                    className="flex items-center gap-4 rounded-xl p-4 text-[#34312c] transition hover:bg-[#fbf6ed] hover:text-[#815b2d]"
                   >
                     <FiUser size={22} />
                     <span className="font-medium">Profile</span>
@@ -210,7 +210,7 @@ const Navbar = () => {
                   <Link
                     href="/auth/login"
                     onClick={() => setIsSidebarOpen(false)}
-                    className="flex items-center gap-4 p-4 rounded-full hover:bg-indigo-50 text-indigo-600 font-medium transition"
+                    className="flex items-center gap-4 rounded-xl p-4 font-medium text-[#815b2d] transition hover:bg-[#fbf6ed]"
                   >
                     <FiLogIn size={22} />
                     <span>Login / Sign up</span>
@@ -223,31 +223,31 @@ const Navbar = () => {
       )}
 
       {/* ==================== MOBILE BOTTOM NAV ==================== */}
-      <nav className="bg-white shadow-lg fixed bottom-0 left-0 right-0 z-50 flex md:hidden justify-around items-center py-3 border-t">
-        <Link href="/" className="flex flex-col items-center text-gray-600 hover:text-indigo-600 transition">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t border-[#e8e5df] bg-white py-3 shadow-lg md:hidden">
+        <Link href="/" className="flex flex-col items-center text-[#716f6b] transition hover:text-[#a87331]">
           <FiHome size={24} />
           <span className="text-xs mt-1">Home</span>
         </Link>
 
-        <Link href="/shop/orders" className="flex flex-col items-center text-gray-600 hover:text-indigo-600 transition">
+        <Link href="/shop/orders" className="flex flex-col items-center text-[#716f6b] transition hover:text-[#a87331]">
           <FiGrid size={24} />
           <span className="text-xs mt-1">Orders</span>
         </Link>
 
         {/* ── Conditional in bottom nav ── */}
         {isLoggedIn ? (
-          <Link href="/profile" className="flex flex-col items-center text-gray-600 hover:text-indigo-600 transition">
+          <Link href="/profile" className="flex flex-col items-center text-[#716f6b] transition hover:text-[#a87331]">
             <FiUser size={24} />
             <span className="text-xs mt-1">Profile</span>
           </Link>
         ) : (
-          <Link href="/auth/login" className="flex flex-col items-center   hover:bg-blue-600 transition">
+          <Link href="/auth/login" className="flex flex-col items-center text-[#716f6b] transition hover:text-[#a87331]">
             <FiLogIn size={24} />
             <span className="text-xs mt-1 ">Login</span>
           </Link>
         )}
 
-        <Link href="/shop/cart" className="flex flex-col items-center text-gray-600 hover:text-indigo-600 transition relative">
+        <Link href="/shop/cart" className="relative flex flex-col items-center text-[#716f6b] transition hover:text-[#a87331]">
           <div className="relative">
             <FiShoppingCart size={24} />
             {cartItemCount > 0 && (
@@ -259,7 +259,7 @@ const Navbar = () => {
           <span className="text-xs mt-1">Cart</span>
         </Link>
 
-        <Link href="/profile/wishlist" className="flex flex-col items-center text-gray-600 hover:text-indigo-600 transition">
+        <Link href="/profile/wishlist" className="flex flex-col items-center text-[#716f6b] transition hover:text-[#a87331]">
           <Heart size={24} />
           <span className="text-xs mt-1">Wishlist</span>
         </Link>

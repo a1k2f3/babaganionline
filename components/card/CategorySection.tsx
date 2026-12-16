@@ -50,18 +50,18 @@ export default function CategoriesSection() {
     <section>
       <div className="mb-7 flex items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#a87331]">
             Baba Gani Online
           </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#171717] sm:text-3xl">
             Shop by category
           </h2>
-          <p className="mt-2 text-sm text-slate-600">Browse available categories.</p>
+          <p className="mt-2 text-sm text-[#716f6b]">A little inspiration for your next find.</p>
         </div>
         {categories.length === 12 && !loading && (
           <Link
             href="/categories"
-            className="shrink-0 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-950"
+            className="shrink-0 text-sm font-semibold text-[#171717] underline decoration-[#D5A35B] underline-offset-4 hover:text-[#815b2d]"
           >
             View all
           </Link>
@@ -69,17 +69,17 @@ export default function CategoriesSection() {
       </div>
 
       {error ? (
-        <p role="status" className="py-8 text-sm text-slate-600">
+        <p role="status" className="py-8 text-sm text-[#716f6b]">
           Categories are temporarily unavailable.
         </p>
       ) : loading ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-6">
           {Array.from({ length: 6 }, (_, index) => (
-            <div key={index} className="aspect-[4/5] animate-pulse rounded-xl bg-slate-200" />
+            <div key={index} className="aspect-[4/5] animate-pulse rounded-2xl bg-[#e8e5df]" />
           ))}
         </div>
       ) : categories.length === 0 ? (
-        <p className="py-8 text-sm text-slate-600">No categories are available right now.</p>
+        <p className="py-8 text-sm text-[#716f6b]">No categories are available right now.</p>
       ) : (
         <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:overflow-visible sm:px-0">
           <div className="flex w-max gap-3 sm:grid sm:w-full sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-6">

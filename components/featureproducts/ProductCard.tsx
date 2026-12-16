@@ -56,45 +56,45 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group h-full">
       <Link href={`/product/${product._id}`} className="block h-full">
-        <div className="h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-slate-400">
-          <div className="relative aspect-square overflow-hidden bg-slate-100">
+        <div className="h-full overflow-hidden rounded-2xl border border-[#e8e5df] bg-white shadow-[0_8px_24px_-22px_rgba(23,23,23,0.5)] transition duration-300 hover:-translate-y-1 hover:border-[#D5A35B] hover:shadow-[0_20px_40px_-26px_rgba(23,23,23,0.4)]">
+          <div className="relative aspect-square overflow-hidden bg-[#f1efeb]">
             {image ? (
               <Image
                 src={image}
                 alt={product.name}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             ) : (
-              <div className="absolute inset-0 bg-slate-100" aria-hidden="true" />
+              <div className="absolute inset-0 bg-[#f1efeb]" aria-hidden="true" />
             )}
 
             {hasDiscount && discountPercent > 0 && (
-              <span className="absolute left-2 top-2 rounded-md bg-white px-2 py-1 text-xs font-semibold text-slate-900">
+              <span className="absolute left-3 top-3 rounded-full bg-[#171717] px-2.5 py-1 text-[11px] font-semibold text-white">
                 -{discountPercent}%
               </span>
             )}
 
           </div>
 
-          <div className="space-y-2 p-3 sm:p-4">
-            <h3 className="line-clamp-2 min-h-10 text-sm font-medium leading-5 text-slate-800 group-hover:text-slate-950">
+          <div className="space-y-2.5 p-3.5 sm:p-4">
+            <h3 className="line-clamp-2 min-h-10 text-sm font-medium leading-5 text-[#34312c] transition-colors group-hover:text-[#815b2d]">
               {product.name}
             </h3>
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <span className="text-base font-semibold text-slate-950">
+              <span className="text-base font-semibold text-[#171717]">
                 {currency} {finalPrice.toLocaleString("en-PK")}
               </span>
               {hasDiscount && (
-                <span className="text-xs text-slate-500 line-through">
+                <span className="text-xs text-[#89857e] line-through">
                   {currency} {originalPrice.toLocaleString("en-PK")}
                 </span>
               )}
             </div>
             {product.rating !== undefined && Number.isFinite(Number(product.rating)) && (
-              <span className="inline-flex items-center gap-1 text-xs text-slate-600">
-                <Star size={13} className="fill-amber-400 text-amber-500" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-xs text-[#716f6b]">
+                <Star size={13} className="fill-[#D5A35B] text-[#B77F36]" aria-hidden="true" />
                 <span>{Number(product.rating).toFixed(1)}</span>
               </span>
             )}

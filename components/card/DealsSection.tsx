@@ -32,8 +32,8 @@ export default function DealsSection() {
 
   if (error) {
     return (
-      <section className="bg-slate-50 px-4 py-8 text-center">
-        <p className="text-sm text-slate-600">New arrivals are temporarily unavailable.</p>
+      <section className="bg-[#F7F7F5] px-4 py-8 text-center">
+        <p className="text-sm text-[#716f6b]">New arrivals are temporarily unavailable.</p>
       </section>
     );
   }
@@ -42,13 +42,13 @@ export default function DealsSection() {
   if (!isLoading && products.length === 0) return null;
 
   return (
-    <section className="border-y border-slate-200 bg-slate-50 py-12 md:py-16">
+    <section className="border-y border-[#e8e5df] bg-[#F7F7F5] py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#a87331]">
             Baba Gani Online
           </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#171717] sm:text-3xl">
             New arrivals
           </h2>
         </div>
@@ -56,7 +56,7 @@ export default function DealsSection() {
         {isLoading ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5">
             {Array.from({ length: 4 }, (_, index) => (
-              <div key={index} className="aspect-[3/4] animate-pulse rounded-xl bg-slate-200" />
+              <div key={index} className="aspect-[3/4] animate-pulse rounded-2xl bg-[#e8e5df]" />
             ))}
           </div>
         ) : (
@@ -79,34 +79,34 @@ export default function DealsSection() {
               return (
                 <article key={product._id} className="group">
                   <Link href={`/product/${product._id}`} className="block h-full">
-                    <div className="h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-400">
-                      <div className="relative aspect-square bg-slate-100">
+                    <div className="h-full overflow-hidden rounded-2xl border border-[#e8e5df] bg-white shadow-[0_8px_24px_-22px_rgba(23,23,23,0.5)] transition duration-300 hover:-translate-y-1 hover:border-[#D5A35B] hover:shadow-[0_20px_40px_-26px_rgba(23,23,23,0.4)]">
+                      <div className="relative aspect-square bg-[#f1efeb]">
                         {image && (
                           <Image
                             src={image}
                             alt={product.name}
                             fill
                             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                         )}
                         {hasDiscount && (
-                          <span className="absolute left-2 top-2 rounded-md bg-white px-2 py-1 text-xs font-semibold text-slate-900">
+                          <span className="absolute left-3 top-3 rounded-full bg-[#171717] px-2.5 py-1 text-[11px] font-semibold text-white">
                             -{discountPercent}%
                           </span>
                         )}
                       </div>
                       <div className="space-y-2 p-3 sm:p-4">
-                        <h3 className="line-clamp-2 min-h-10 text-sm font-medium leading-5 text-slate-800 group-hover:text-slate-950">
+                        <h3 className="line-clamp-2 min-h-10 text-sm font-medium leading-5 text-[#34312c] group-hover:text-[#815b2d]">
                           {product.name}
                         </h3>
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                          <span className="text-base font-semibold text-slate-950">
+                          <span className="text-base font-semibold text-[#171717]">
                             {product.currency}{" "}
                             {salePrice.toLocaleString("en-PK")}
                           </span>
                           {hasDiscount && (
-                            <span className="text-xs text-slate-500 line-through">
+                            <span className="text-xs text-[#89857e] line-through">
                               {product.currency} {product.price.toLocaleString("en-PK")}
                             </span>
                           )}
